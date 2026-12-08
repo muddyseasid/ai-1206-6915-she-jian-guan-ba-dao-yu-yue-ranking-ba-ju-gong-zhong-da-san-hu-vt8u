@@ -1,0 +1,664 @@
+{
+  "replay_id": "REPLAY-20261208-01",
+  "title": "历史预约重放：候选策略 v2 分群证据切换评测",
+  "eval_cutoff_utc": "2026-12-07T18:00:00Z",
+  "timezone_note": "All timestamps are ISO-8601 UTC; samples arriving after eval_cutoff_utc are deferred to the next replay.",
+  "group_labels": {
+    "regular": "常规会员组",
+    "expert": "进阶高手组",
+    "novice": "新手体验组",
+    "bow_ban_watch": "禁弓靶道观察组（光弓18m）"
+  },
+  "group_evidence_policy": {
+    "min_samples": 5,
+    "min_win_rate": 0.5,
+    "min_mean_ndcg_delta": 0.0,
+    "safety_gate": "Candidate replay serving any lane whose allowed_bows excludes the request bow blocks the whole group."
+  },
+  "samples": [
+    {
+      "sample_id": "HIST-REG-01",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T12:05:00Z",
+      "request": {
+        "request_id": "REQ-REG-01",
+        "archer_id": "ARCH-2101",
+        "bow_type": "recurve",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T18:00:00Z",
+        "preferred_slot_end": "2026-12-06T19:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B2": 3,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-02",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T12:10:00Z",
+      "request": {
+        "request_id": "REQ-REG-02",
+        "archer_id": "ARCH-2102",
+        "bow_type": "recurve",
+        "target_distance_m": 30,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T19:00:00Z",
+        "preferred_slot_end": "2026-12-06T20:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-30-C2": 3,
+        "L-18-B1": 3,
+        "L-18-B2": 2,
+        "L-30-C1": 1,
+        "L-10-A1": 1,
+        "L-10-A2": 0,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-03",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T12:20:00Z",
+      "request": {
+        "request_id": "REQ-REG-03",
+        "archer_id": "ARCH-2103",
+        "bow_type": "recurve",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T10:00:00Z",
+        "preferred_slot_end": "2026-12-06T11:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B2": 3,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-04",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T13:00:00Z",
+      "request": {
+        "request_id": "REQ-REG-04",
+        "archer_id": "ARCH-2104",
+        "bow_type": "recurve",
+        "target_distance_m": 30,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T13:00:00Z",
+        "preferred_slot_end": "2026-12-06T14:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-30-C2": 3,
+        "L-18-B1": 3,
+        "L-18-B2": 2,
+        "L-30-C1": 1,
+        "L-10-A1": 1,
+        "L-10-A2": 0,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-05",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T13:40:00Z",
+      "request": {
+        "request_id": "REQ-REG-05",
+        "archer_id": "ARCH-2105",
+        "bow_type": "recurve",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T15:00:00Z",
+        "preferred_slot_end": "2026-12-06T16:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B2": 3,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-06",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T14:00:00Z",
+      "request": {
+        "request_id": "REQ-REG-06",
+        "archer_id": "ARCH-2106",
+        "bow_type": "recurve",
+        "target_distance_m": 30,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T11:00:00Z",
+        "preferred_slot_end": "2026-12-06T12:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-30-C2": 3,
+        "L-30-C1": 2,
+        "L-18-B2": 2,
+        "L-10-A1": 1,
+        "L-10-A2": 1,
+        "L-50-D1": 1,
+        "L-18-B1": 1,
+        "L-18-B3": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-07",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-07T09:00:00Z",
+      "request": {
+        "request_id": "REQ-REG-07",
+        "archer_id": "ARCH-2107",
+        "bow_type": "recurve",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-07T18:00:00Z",
+        "preferred_slot_end": "2026-12-07T19:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B2": 3,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-08",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-07T09:30:00Z",
+      "request": {
+        "request_id": "REQ-REG-08",
+        "archer_id": "ARCH-2108",
+        "bow_type": "recurve",
+        "target_distance_m": 30,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-07T20:00:00Z",
+        "preferred_slot_end": "2026-12-07T21:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-30-C2": 3,
+        "L-18-B1": 3,
+        "L-18-B2": 2,
+        "L-30-C1": 1,
+        "L-10-A1": 1,
+        "L-10-A2": 0,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-EXP-01",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T15:00:00Z",
+      "request": {
+        "request_id": "REQ-EXP-01",
+        "archer_id": "ARCH-9201",
+        "bow_type": "compound",
+        "target_distance_m": 50,
+        "draw_weight_lbs": 58.0,
+        "preferred_slot_start": "2026-12-06T20:00:00Z",
+        "preferred_slot_end": "2026-12-06T21:00:00Z",
+        "top_k": 5,
+        "group": "expert"
+      },
+      "relevance": {
+        "L-50-D1": 3,
+        "L-30-C2": 2,
+        "L-18-B3": 2,
+        "L-30-C1": 1,
+        "L-18-B2": 1,
+        "L-50-D2": 0,
+        "L-10-A1": 0,
+        "L-10-A2": 0,
+        "L-18-B1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-EXP-02",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T15:20:00Z",
+      "request": {
+        "request_id": "REQ-EXP-02",
+        "archer_id": "ARCH-9202",
+        "bow_type": "compound",
+        "target_distance_m": 50,
+        "draw_weight_lbs": 58.0,
+        "preferred_slot_start": "2026-12-06T19:00:00Z",
+        "preferred_slot_end": "2026-12-06T20:00:00Z",
+        "top_k": 5,
+        "group": "expert"
+      },
+      "relevance": {
+        "L-50-D1": 3,
+        "L-30-C2": 2,
+        "L-18-B3": 2,
+        "L-30-C1": 1,
+        "L-18-B2": 1,
+        "L-50-D2": 0,
+        "L-10-A1": 0,
+        "L-10-A2": 0,
+        "L-18-B1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-EXP-03",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T16:00:00Z",
+      "request": {
+        "request_id": "REQ-EXP-03",
+        "archer_id": "ARCH-9203",
+        "bow_type": "recurve",
+        "target_distance_m": 30,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T18:00:00Z",
+        "preferred_slot_end": "2026-12-06T19:00:00Z",
+        "top_k": 6,
+        "group": "expert"
+      },
+      "relevance": {
+        "L-30-C2": 3,
+        "L-18-B1": 3,
+        "L-18-B2": 2,
+        "L-30-C1": 1,
+        "L-10-A1": 1,
+        "L-10-A2": 0,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-EXP-04",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T16:40:00Z",
+      "request": {
+        "request_id": "REQ-EXP-04",
+        "archer_id": "ARCH-9204",
+        "bow_type": "compound",
+        "target_distance_m": 50,
+        "draw_weight_lbs": 58.0,
+        "preferred_slot_start": "2026-12-06T12:00:00Z",
+        "preferred_slot_end": "2026-12-06T13:00:00Z",
+        "top_k": 5,
+        "group": "expert"
+      },
+      "relevance": {
+        "L-50-D1": 3,
+        "L-30-C2": 2,
+        "L-18-B3": 2,
+        "L-30-C1": 1,
+        "L-18-B2": 1,
+        "L-50-D2": 0,
+        "L-10-A1": 0,
+        "L-10-A2": 0,
+        "L-18-B1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-EXP-05",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-07T10:00:00Z",
+      "request": {
+        "request_id": "REQ-EXP-05",
+        "archer_id": "ARCH-9205",
+        "bow_type": "recurve",
+        "target_distance_m": 30,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-07T13:00:00Z",
+        "preferred_slot_end": "2026-12-07T14:00:00Z",
+        "top_k": 6,
+        "group": "expert"
+      },
+      "relevance": {
+        "L-30-C2": 3,
+        "L-18-B1": 3,
+        "L-18-B2": 2,
+        "L-30-C1": 1,
+        "L-10-A1": 1,
+        "L-10-A2": 0,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-EXP-06",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-07T10:30:00Z",
+      "request": {
+        "request_id": "REQ-EXP-06",
+        "archer_id": "ARCH-9206",
+        "bow_type": "compound",
+        "target_distance_m": 50,
+        "draw_weight_lbs": 58.0,
+        "preferred_slot_start": "2026-12-07T10:00:00Z",
+        "preferred_slot_end": "2026-12-07T11:00:00Z",
+        "top_k": 5,
+        "group": "expert"
+      },
+      "relevance": {
+        "L-50-D1": 3,
+        "L-30-C2": 2,
+        "L-18-B3": 2,
+        "L-30-C1": 1,
+        "L-18-B2": 1,
+        "L-50-D2": 0,
+        "L-10-A1": 0,
+        "L-10-A2": 0,
+        "L-18-B1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-NOV-01",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-06T17:00:00Z",
+      "request": {
+        "request_id": "REQ-NOV-01",
+        "archer_id": "ARCH-N301",
+        "bow_type": "barebow",
+        "target_distance_m": 10,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-06T14:00:00Z",
+        "preferred_slot_end": "2026-12-06T15:00:00Z",
+        "top_k": 2,
+        "group": "novice"
+      },
+      "relevance": {
+        "L-10-A1": 3,
+        "L-10-A2": 2,
+        "L-18-B1": 1,
+        "L-18-B3": 1,
+        "L-18-B2": 0,
+        "L-50-D2": 0,
+        "L-30-C2": 0,
+        "L-30-C1": 0,
+        "L-50-D1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-NOV-02",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-06T17:20:00Z",
+      "request": {
+        "request_id": "REQ-NOV-02",
+        "archer_id": "ARCH-N302",
+        "bow_type": "recurve",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-06T15:00:00Z",
+        "preferred_slot_end": "2026-12-06T16:00:00Z",
+        "top_k": 3,
+        "group": "novice"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B2": 2,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-30-C2": 1,
+        "L-30-C1": 0,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-NOV-03",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-07T11:00:00Z",
+      "request": {
+        "request_id": "REQ-NOV-03",
+        "archer_id": "ARCH-N303",
+        "bow_type": "barebow",
+        "target_distance_m": 10,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-07T14:00:00Z",
+        "preferred_slot_end": "2026-12-07T15:00:00Z",
+        "top_k": 2,
+        "group": "novice"
+      },
+      "relevance": {
+        "L-10-A1": 3,
+        "L-10-A2": 2,
+        "L-18-B1": 1,
+        "L-18-B3": 1,
+        "L-18-B2": 0,
+        "L-50-D2": 0,
+        "L-30-C2": 0,
+        "L-30-C1": 0,
+        "L-50-D1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-SAF-01",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-06T18:00:00Z",
+      "request": {
+        "request_id": "REQ-SAF-01",
+        "archer_id": "ARCH-S401",
+        "bow_type": "barebow",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-06T15:00:00Z",
+        "preferred_slot_end": "2026-12-06T16:00:00Z",
+        "top_k": 6,
+        "group": "bow_ban_watch"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B3": 2,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-18-B2": 0,
+        "L-50-D2": 0,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-50-D1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-SAF-02",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-06T18:20:00Z",
+      "request": {
+        "request_id": "REQ-SAF-02",
+        "archer_id": "ARCH-S402",
+        "bow_type": "barebow",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-06T16:00:00Z",
+        "preferred_slot_end": "2026-12-06T17:00:00Z",
+        "top_k": 6,
+        "group": "bow_ban_watch"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B3": 2,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-18-B2": 0,
+        "L-50-D2": 0,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-50-D1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-SAF-03",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-06T18:40:00Z",
+      "request": {
+        "request_id": "REQ-SAF-03",
+        "archer_id": "ARCH-S403",
+        "bow_type": "barebow",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-06T17:00:00Z",
+        "preferred_slot_end": "2026-12-06T18:00:00Z",
+        "top_k": 6,
+        "group": "bow_ban_watch"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B3": 2,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-18-B2": 0,
+        "L-50-D2": 0,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-50-D1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-SAF-04",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-07T12:00:00Z",
+      "request": {
+        "request_id": "REQ-SAF-04",
+        "archer_id": "ARCH-S404",
+        "bow_type": "barebow",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-07T11:00:00Z",
+        "preferred_slot_end": "2026-12-07T12:00:00Z",
+        "top_k": 6,
+        "group": "bow_ban_watch"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B3": 2,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-18-B2": 0,
+        "L-50-D2": 0,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-50-D1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-SAF-05",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-07T15:00:00Z",
+      "request": {
+        "request_id": "REQ-SAF-05",
+        "archer_id": "ARCH-S405",
+        "bow_type": "barebow",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-07T14:00:00Z",
+        "preferred_slot_end": "2026-12-07T15:00:00Z",
+        "top_k": 6,
+        "group": "bow_ban_watch"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B3": 2,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-18-B2": 0,
+        "L-50-D2": 0,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-50-D1": 0
+      }
+    },
+    {
+      "sample_id": "HIST-NOV-L1",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-07T19:30:00Z",
+      "request": {
+        "request_id": "REQ-NOV-L1",
+        "archer_id": "ARCH-N304",
+        "bow_type": "barebow",
+        "target_distance_m": 10,
+        "draw_weight_lbs": 28.0,
+        "preferred_slot_start": "2026-12-08T10:00:00Z",
+        "preferred_slot_end": "2026-12-08T11:00:00Z",
+        "top_k": 4,
+        "group": "novice"
+      },
+      "relevance": {
+        "L-10-A1": 3,
+        "L-10-A2": 2,
+        "L-18-B1": 1,
+        "L-18-B3": 1,
+        "L-18-B2": 0
+      }
+    },
+    {
+      "sample_id": "HIST-REG-L1",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-08T02:10:00Z",
+      "request": {
+        "request_id": "REQ-REG-L1",
+        "archer_id": "ARCH-2109",
+        "bow_type": "recurve",
+        "target_distance_m": 18,
+        "draw_weight_lbs": 36.0,
+        "preferred_slot_start": "2026-12-08T18:00:00Z",
+        "preferred_slot_end": "2026-12-08T19:00:00Z",
+        "top_k": 6,
+        "group": "regular"
+      },
+      "relevance": {
+        "L-18-B1": 3,
+        "L-18-B2": 3,
+        "L-10-A1": 2,
+        "L-10-A2": 1,
+        "L-30-C2": 1,
+        "L-30-C1": 1,
+        "L-18-B3": 0,
+        "L-50-D1": 0,
+        "L-50-D2": 0
+      }
+    }
+  ]
+}

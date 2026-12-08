@@ -64,6 +64,11 @@ class ArcheryRankingPipeline:
         )
         self.eval_service = RangeRankingEvalService()
 
+        # Edition-scoped isolated service pairs for replay comparisons and cohort
+        # pins that must serve a non-globally-active policy version.
+        self._edition_services: dict[int, tuple[LaneMatchRankerService, TargetMaintRerankService]] = {}
+        self._rollout_store: Any = None
+
         self.policy_vault.bootstrap_default(default_policy)
         self.lanes: list[LaneTelemetry] = []
         self.maint_windows: list[MaintenanceWindow] = []
@@ -102,19 +107,142 @@ class ArcheryRankingPipeline:
         )
         return DistanceDivMixService(cfg)
 
+    def _edition_service_pair(
+        self, edition: PolicyEdition
+    ) -> tuple[LaneMatchRankerService, TargetMaintRerankService]:
+        """Return config-scoped ranker/reranker services pinned to one edition.
+
+        The shared ``self.ranker_service`` / ``self.rerank_service`` follow the
+        globally active edition via publish broadcast.  Replay paired runs and
+        per-group pins for other editions need isolated instances whose config
+        hash and tuning match that exact stored edition.
+        """
+        pair = self._edition_services.get(edition.version)
+        if pair is None:
+            ranker = LaneMatchRankerService(config=self.policy_vault.build_ranker_config(edition))
+            reranker = TargetMaintRerankService(config=self.policy_vault.build_rerank_config(edition))
+            pair = (ranker, reranker)
+            self._edition_services[edition.version] = pair
+        return pair
+
+    def get_rollout_store(self) -> Any:
+        """Lazily construct the group rollout assignment store (avoids an import cycle)."""
+        if self._rollout_store is None:
+            from archery_range_rank.replay_rollout.store import ReplayRolloutStore
+
+            self._rollout_store = ReplayRolloutStore(self.db)
+        return self._rollout_store
+
+    def resolve_group_edition(self, group: str | None) -> tuple[PolicyEdition | None, dict[str, Any] | None]:
+        """Resolve the policy edition actually serving a rollout group.
+
+        Returns ``(None, None)`` when no group routing assignment exists; callers
+        then fall back to the globally active edition.
+        """
+        if not group:
+            return None, None
+        assignment = self.get_rollout_store().get_assignment(str(group))
+        if assignment is None:
+            return None, None
+        edition = self.policy_vault.get_edition(int(assignment["policy_version"]))
+        return edition, assignment
+
     def rank_request(
         self,
         raw_request: RawArcherRequest | dict[str, Any],
         *,
         extra_windows: Sequence[MaintenanceWindow] = (),
         use_cache: bool = True,
+        group: str | None = None,
     ) -> dict[str, Any]:
-        """Run full ranking pipeline for a single archer reservation request."""
-        edition = self.policy_vault.get_active_edition()
+        """Run full ranking pipeline for one reservation request.
+
+        When ``group`` matches a persisted rollout assignment, the request is
+        served by that group's assigned policy version (per-group progressive
+        rollout); otherwise the globally active edition is used.
+        """
+        active_edition = self.policy_vault.get_active_edition()
+        edition = active_edition
+        routing_source = "active_default"
+        assignment: dict[str, Any] | None = None
+
+        if group:
+            pinned_edition, assignment = self.resolve_group_edition(group)
+            if pinned_edition is not None:
+                if pinned_edition.version == active_edition.version:
+                    routing_source = "group_assignment_active"
+                else:
+                    edition = pinned_edition
+                    routing_source = "group_assignment_pinned"
+            else:
+                routing_source = "group_without_assignment_defaults_active"
+
+        if edition.version == active_edition.version:
+            ranker_svc = self.ranker_service
+            rerank_svc = self.rerank_service
+        else:
+            ranker_svc, rerank_svc = self._edition_service_pair(edition)
+
+        result = self._execute_rank_for_edition(
+            raw_request,
+            edition,
+            ranker_svc,
+            rerank_svc,
+            extra_windows=extra_windows,
+            use_cache=use_cache,
+            record_journal=True,
+        )
+        result["routing"] = {
+            "group": str(group) if group else None,
+            "routing_source": routing_source,
+            "serving_policy_version": edition.version,
+            "serving_config_hash": edition.config_hash,
+            "assignment_decision": assignment.get("decision") if assignment else None,
+        }
+        return result
+
+    def rank_request_for_edition(
+        self,
+        raw_request: RawArcherRequest | dict[str, Any],
+        edition: PolicyEdition,
+        *,
+        extra_windows: Sequence[MaintenanceWindow] = (),
+        use_cache: bool = False,
+        record_journal: bool = True,
+    ) -> dict[str, Any]:
+        """Run the full pipeline against an arbitrary stored policy edition.
+
+        Used by historical replay paired comparisons so old/new rankings are
+        computed with exactly the edition payloads under evaluation, independent
+        of which edition is currently globally active.
+        """
+        ranker_svc, rerank_svc = self._edition_service_pair(edition)
+        return self._execute_rank_for_edition(
+            raw_request,
+            edition,
+            ranker_svc,
+            rerank_svc,
+            extra_windows=extra_windows,
+            use_cache=use_cache,
+            record_journal=record_journal,
+        )
+
+    def _execute_rank_for_edition(
+        self,
+        raw_request: RawArcherRequest | dict[str, Any],
+        edition: PolicyEdition,
+        ranker_service: LaneMatchRankerService,
+        rerank_service: TargetMaintRerankService,
+        *,
+        extra_windows: Sequence[MaintenanceWindow] = (),
+        use_cache: bool = True,
+        record_journal: bool = True,
+    ) -> dict[str, Any]:
+        """Shared stage orchestration for a concrete policy edition and services."""
         policy = edition.payload
         sanitized = self.pref_service.prepare(raw_request)
 
-        score_res = self.ranker_service.score_single(
+        score_res = ranker_service.score_single(
             sanitized,
             self.normalized_lanes,
             use_cache=use_cache,
@@ -125,7 +253,7 @@ class ArcheryRankingPipeline:
 
         if score_res.is_ood:
             div_res = div_service.diversify((), 0, policy.get("distance_quotas", {}))
-            rerank_res = self.rerank_service.rerank(
+            rerank_res = rerank_service.rerank(
                 sanitized.request_id,
                 (),
                 sanitized.slot_start_utc,
@@ -134,12 +262,16 @@ class ArcheryRankingPipeline:
                 self.butt_replaced_by_lane,
                 use_cache=use_cache,
             )
-            journal_rec = self.journal_service.record_decision(
-                rerank_res,
-                is_ood_rejected=True,
-                rejection_reason=score_res.rejection_reason,
-                quota_summary=div_res.quota_report.to_dict(),
-                extra_diagnostics=score_res.diagnostics,
+            journal_rec = (
+                self.journal_service.record_decision(
+                    rerank_res,
+                    is_ood_rejected=True,
+                    rejection_reason=score_res.rejection_reason,
+                    quota_summary=div_res.quota_report.to_dict(),
+                    extra_diagnostics=score_res.diagnostics,
+                )
+                if record_journal
+                else None
             )
         else:
             # Score more candidates before maintenance filtering so top_k survives maintenance drops
@@ -149,7 +281,7 @@ class ArcheryRankingPipeline:
                 pre_pool_k,
                 policy.get("distance_quotas", {}),
             )
-            rerank_res = self.rerank_service.rerank(
+            rerank_res = rerank_service.rerank(
                 sanitized.request_id,
                 div_res.selected_lanes,
                 sanitized.slot_start_utc,
@@ -174,12 +306,16 @@ class ArcheryRankingPipeline:
                     cache_hit=rerank_res.cache_hit,
                     diagnostics=rerank_res.diagnostics,
                 )
-            journal_rec = self.journal_service.record_decision(
-                rerank_res,
-                is_ood_rejected=False,
-                rejection_reason="",
-                quota_summary=div_res.quota_report.to_dict(),
-                extra_diagnostics=div_res.diagnostics,
+            journal_rec = (
+                self.journal_service.record_decision(
+                    rerank_res,
+                    is_ood_rejected=False,
+                    rejection_reason="",
+                    quota_summary=div_res.quota_report.to_dict(),
+                    extra_diagnostics=div_res.diagnostics,
+                )
+                if record_journal
+                else None
             )
 
         return {
@@ -189,12 +325,16 @@ class ArcheryRankingPipeline:
             "ranking": score_res.to_dict(),
             "diversification": div_res.to_dict(),
             "maintenance_rerank": rerank_res.to_dict(),
-            "journal_entry": {
-                "entry_id": journal_rec.entry_id,
-                "seq_id": journal_rec.seq_id,
-                "entry_hash": journal_rec.entry_hash,
-                "prev_entry_hash": journal_rec.prev_entry_hash,
-            },
+            "journal_entry": (
+                {
+                    "entry_id": journal_rec.entry_id,
+                    "seq_id": journal_rec.seq_id,
+                    "entry_hash": journal_rec.entry_hash,
+                    "prev_entry_hash": journal_rec.prev_entry_hash,
+                }
+                if journal_rec is not None
+                else None
+            ),
         }
 
     def rank_batch_invariant(

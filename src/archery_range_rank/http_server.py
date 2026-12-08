@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlparse
 from archery_range_rank.bow_welford_norm import LaneTelemetry
 from archery_range_rank.range_policy_vault import StalePolicyVersionError
 from archery_range_rank.ranker_flow import ArcheryRankingPipeline
+from archery_range_rank.replay_rollout import ReplayRolloutService, RolloutDecisionConfig
 
 ROUTE_MANIFEST: tuple[dict[str, str], ...] = (
     {"method": "GET", "path": "/healthz", "description": "Service health and active policy status"},
@@ -25,6 +26,9 @@ ROUTE_MANIFEST: tuple[dict[str, str], ...] = (
     {"method": "GET", "path": "/api/journal/entries", "description": "List recent ranking ledger entries"},
     {"method": "POST", "path": "/api/journal/export", "description": "Atomically export journal snapshot to JSON"},
     {"method": "POST", "path": "/api/eval/probe", "description": "Evaluate ranking quality and diversity distribution"},
+    {"method": "POST", "path": "/api/replay/run", "description": "Replay history, compare editions, decide per-group rollout, write receipt"},
+    {"method": "GET", "path": "/api/rollout/groups", "description": "List per-group serving version assignments"},
+    {"method": "GET", "path": "/api/replay/receipts/latest", "description": "Fetch the latest replay rollout receipt"},
 )
 
 
@@ -112,6 +116,41 @@ class ArcheryRequestHandler(BaseHTTPRequestHandler):
                 )
                 return
 
+            if path == "/api/rollout/groups":
+                store = pipeline.get_rollout_store()
+                assignments = store.list_assignments()
+                active = pipeline.policy_vault.get_active_edition()
+                editions = {e.version: e for e in pipeline.policy_vault.list_editions()}
+                groups = []
+                for item in assignments:
+                    edition = editions.get(int(item["policy_version"]))
+                    groups.append(
+                        {
+                            "group": item["group_key"],
+                            "decision": item["decision"],
+                            "routing": item["routing"],
+                            "serving_version": int(item["policy_version"]),
+                            "config_hash": item["config_hash"],
+                            "policy_name": edition.policy_name if edition else None,
+                            "is_globally_active": int(item["policy_version"]) == active.version,
+                            "run_id": item["run_id"],
+                            "updated_at_utc": item["updated_at_utc"],
+                        }
+                    )
+                self._send_json(
+                    HTTPStatus.OK,
+                    {"active_version": active.version, "active_config_hash": active.config_hash, "groups": groups},
+                )
+                return
+
+            if path == "/api/replay/receipts/latest":
+                receipt = pipeline.get_rollout_store().latest_receipt()
+                if receipt is None:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": "No replay receipt found"})
+                    return
+                self._send_json(HTTPStatus.OK, receipt)
+                return
+
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown route: {path}"})
         except Exception as exc:
             self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": str(exc)})
@@ -150,7 +189,12 @@ class ArcheryRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/rank/lanes":
-                result = pipeline.rank_request(body, use_cache=bool(body.get("use_cache", True)))
+                group = body.get("group") or body.get("cohort") or body.get("segment")
+                result = pipeline.rank_request(
+                    body,
+                    use_cache=bool(body.get("use_cache", True)),
+                    group=str(group) if group else None,
+                )
                 self._send_json(HTTPStatus.OK, result)
                 return
 
@@ -216,6 +260,50 @@ class ArcheryRequestHandler(BaseHTTPRequestHandler):
             if path == "/api/eval/probe":
                 report = pipeline.run_eval(body)
                 self._send_json(HTTPStatus.OK, report.to_dict())
+                return
+
+            if path == "/api/replay/run":
+                history = body.get("history")
+                history_file = body.get("history_file")
+                candidate_policy = body.get("candidate_policy")
+                candidate_file = body.get("candidate_policy_file")
+                if history is None and history_file:
+                    history = str(history_file)
+                if candidate_policy is None and candidate_file:
+                    candidate_policy = str(candidate_file)
+                if history is None or candidate_policy is None:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {
+                            "error": "Requires 'history' (object/path) or 'history_file', and "
+                            "'candidate_policy' (object/path) or 'candidate_policy_file'"
+                        },
+                    )
+                    return
+                config_kwargs: dict[str, Any] = {}
+                for field in (
+                    "min_samples",
+                    "cutoff_k",
+                    "min_mean_ndcg_delta",
+                    "min_win_rate",
+                    "overlap_k",
+                ):
+                    if field in body:
+                        config_kwargs[field] = body[field]
+                config = RolloutDecisionConfig(**config_kwargs) if config_kwargs else None
+                service = ReplayRolloutService(pipeline, decision_config=config)
+                receipt = service.run(
+                    history=history,
+                    candidate_policy=candidate_policy,
+                    cutoff_utc=body.get("cutoff_utc"),
+                    receipt_path=body.get("receipt_path"),
+                    replay_id=body.get("replay_id"),
+                    author=str(body.get("author", "api-replay")),
+                    note=body.get("note"),
+                    apply_assignments=bool(body.get("apply_assignments", True)),
+                    max_attempts=int(body.get("max_attempts", 3)),
+                )
+                self._send_json(HTTPStatus.OK, receipt.to_dict())
                 return
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown route: {path}"})

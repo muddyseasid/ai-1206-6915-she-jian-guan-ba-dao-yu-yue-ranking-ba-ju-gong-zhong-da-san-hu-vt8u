@@ -1,0 +1,22 @@
+{
+  "policy_name": "archery-range-replay-candidate-v2",
+  "temperature": 1.8,
+  "ood_energy_threshold": -1.8,
+  "max_raw_logit": 500.0,
+  "top_k_default": 6,
+  "sliding_window_size": 3,
+  "max_consecutive_same_distance": 1,
+  "max_consecutive_same_bow": 1,
+  "distance_quotas": {
+    "10": "0.20",
+    "18": "0.38",
+    "30": "0.24",
+    "50": "0.18"
+  },
+  "peak_hours_utc": [10, 11, 12, 13, 18, 19, 20],
+  "peak_hour_boost": 0.42,
+  "freshness_decay_lambda": 0.06,
+  "maint_overtime_guard_minutes": 0,
+  "supported_bows": ["recurve", "compound", "barebow"],
+  "rollout_note": "Replay candidate: flatter temperature calibration plus stronger fresh-butt and golden-hour weighting; quota mix retuned toward 18m/30m demand."
+}

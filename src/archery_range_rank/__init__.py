@@ -10,6 +10,7 @@ __all__ = [
     "range_policy_vault",
     "archery_rank_journal",
     "range_ranking_eval",
+    "replay_rollout",
     "ranker_flow",
     "http_server",
     "cli",

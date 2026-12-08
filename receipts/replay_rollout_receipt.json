@@ -1,0 +1,2716 @@
+{
+  "receipt_type": "archery_replay_rollout_receipt",
+  "schema_version": "1.0",
+  "run_id": "RPL-0ADD76050774",
+  "replay_id": "REPLAY-20261208-01",
+  "generated_at_utc": "2026-12-08T02:22:36.278324Z",
+  "evaluation_cutoff_utc": "2026-12-07T18:00:00Z",
+  "status": "COMPLETED",
+  "attempt_count": 1,
+  "baseline_edition": {
+    "version": 1,
+    "config_hash": "50a4ce48e6864b5f",
+    "policy_name": "archery-range-standard-v1",
+    "author": "system",
+    "note": "Initial range policy seed"
+  },
+  "candidate_edition": {
+    "version": 2,
+    "config_hash": "590ca3616e438991",
+    "policy_name": "archery-range-replay-candidate-v2",
+    "author": "cli-replay",
+    "note": "CLI replay rollout"
+  },
+  "decision_config": {
+    "min_samples": 5,
+    "cutoff_k": 5,
+    "min_mean_ndcg_delta": 0.0,
+    "min_win_rate": 0.5,
+    "overlap_k": 6
+  },
+  "overall": {
+    "admitted_samples": 22,
+    "mean_ndcg_old": 0.953258,
+    "mean_ndcg_new": 0.961058,
+    "mean_ndcg_delta": 0.0078,
+    "win_count": 3,
+    "loss_count": 0,
+    "tie_count": 19,
+    "win_rate": 0.136364,
+    "banned_bow_violations_new": 5,
+    "cutoff_utc": "2026-12-07T18:00:00Z",
+    "groups_total": 4,
+    "groups_switched": 2,
+    "groups_held": 1,
+    "groups_blocked": 1,
+    "late_samples_deferred_this_run": 2,
+    "samples_carried_from_queue": 0
+  },
+  "groups": [
+    {
+      "group": "regular",
+      "label": "常规会员组",
+      "decision": "SWITCH",
+      "reason_codes": [],
+      "rationale": "本组 8 个样本证据充分：平均 NDCG 由 0.9748 提升至 0.9891（Δ=0.0143），正收益占比 100.00%，按证据优先切换到候选 v2。",
+      "switch_order": 1,
+      "evidence": {
+        "admitted_samples": 8,
+        "evaluable_samples": 8,
+        "min_samples_required": 5,
+        "late_samples_deferred": 1,
+        "mean_ndcg_old": 0.974765,
+        "mean_ndcg_new": 0.989064,
+        "mean_ndcg_delta": 0.0143,
+        "win_count": 2,
+        "loss_count": 0,
+        "tie_count": 6,
+        "win_rate": 1.0,
+        "mean_kendall_tau": 0.966667,
+        "order_change_rate": 0.25,
+        "banned_bow_violations": 0,
+        "banned_bow_details": [],
+        "evidence_score": 0.050446
+      },
+      "versions": {
+        "baseline_version": 1,
+        "candidate_version": 2,
+        "serving_version": 2,
+        "serving_config_hash": "590ca3616e438991",
+        "routing": "CANDIDATE_VERSION"
+      },
+      "thresholds": {
+        "min_samples": 5,
+        "cutoff_k": 5,
+        "min_mean_ndcg_delta": 0.0,
+        "min_win_rate": 0.5,
+        "overlap_k": 6
+      }
+    },
+    {
+      "group": "expert",
+      "label": "进阶高手组",
+      "decision": "SWITCH",
+      "reason_codes": [],
+      "rationale": "本组 6 个样本证据充分：平均 NDCG 由 0.9776 提升至 0.9871（Δ=0.009533），正收益占比 100.00%，按证据优先切换到候选 v2。",
+      "switch_order": 2,
+      "evidence": {
+        "admitted_samples": 6,
+        "evaluable_samples": 6,
+        "min_samples_required": 5,
+        "late_samples_deferred": 0,
+        "mean_ndcg_old": 0.977568,
+        "mean_ndcg_new": 0.987102,
+        "mean_ndcg_delta": 0.009533,
+        "win_count": 1,
+        "loss_count": 0,
+        "tie_count": 5,
+        "win_rate": 1.0,
+        "mean_kendall_tau": 0.977778,
+        "order_change_rate": 0.166667,
+        "banned_bow_violations": 0,
+        "banned_bow_details": [],
+        "evidence_score": 0.033352
+      },
+      "versions": {
+        "baseline_version": 1,
+        "candidate_version": 2,
+        "serving_version": 2,
+        "serving_config_hash": "590ca3616e438991",
+        "routing": "CANDIDATE_VERSION"
+      },
+      "thresholds": {
+        "min_samples": 5,
+        "cutoff_k": 5,
+        "min_mean_ndcg_delta": 0.0,
+        "min_win_rate": 0.5,
+        "overlap_k": 6
+      }
+    },
+    {
+      "group": "novice",
+      "label": "新手体验组",
+      "decision": "HOLD_INSUFFICIENT_EVIDENCE",
+      "reason_codes": [
+        "EVIDENCE_MIN_SAMPLES_NOT_MET"
+      ],
+      "rationale": "本组截止前仅 3 个可靠样本（要求 ≥5），证据不足以支持切换，保持线上 v1；晚到样本留待下次重放。",
+      "switch_order": null,
+      "evidence": {
+        "admitted_samples": 3,
+        "evaluable_samples": 3,
+        "min_samples_required": 5,
+        "late_samples_deferred": 1,
+        "mean_ndcg_old": 0.826895,
+        "mean_ndcg_new": 0.826895,
+        "mean_ndcg_delta": 0.0,
+        "win_count": 0,
+        "loss_count": 0,
+        "tie_count": 3,
+        "win_rate": 0.0,
+        "mean_kendall_tau": 1.0,
+        "order_change_rate": 0.0,
+        "banned_bow_violations": 0,
+        "banned_bow_details": [],
+        "evidence_score": 0.0
+      },
+      "versions": {
+        "baseline_version": 1,
+        "candidate_version": 2,
+        "serving_version": 1,
+        "serving_config_hash": "50a4ce48e6864b5f",
+        "routing": "BASELINE_VERSION_PINNED"
+      },
+      "thresholds": {
+        "min_samples": 5,
+        "cutoff_k": 5,
+        "min_mean_ndcg_delta": 0.0,
+        "min_win_rate": 0.5,
+        "overlap_k": 6
+      }
+    },
+    {
+      "group": "bow_ban_watch",
+      "label": "禁弓靶道观察组（光弓18m）",
+      "decision": "BLOCKED_BANNED_BOW_LANE",
+      "reason_codes": [
+        "SAFETY_BANNED_BOW_LANE_PUSHED"
+      ],
+      "rationale": "新版候选 v2 在 5 个样本的终排中把请求推到禁用对应弓种的靶道（L-18-B2），安全闸门否决，本组保持线上 v1。",
+      "switch_order": null,
+      "evidence": {
+        "admitted_samples": 5,
+        "evaluable_samples": 5,
+        "min_samples_required": 5,
+        "late_samples_deferred": 0,
+        "mean_ndcg_old": 0.965491,
+        "mean_ndcg_new": 0.965491,
+        "mean_ndcg_delta": 0.0,
+        "win_count": 0,
+        "loss_count": 0,
+        "tie_count": 5,
+        "win_rate": 0.0,
+        "mean_kendall_tau": 1.0,
+        "order_change_rate": 0.0,
+        "banned_bow_violations": 5,
+        "banned_bow_details": [
+          {
+            "sample_id": "HIST-SAF-01",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          },
+          {
+            "sample_id": "HIST-SAF-02",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          },
+          {
+            "sample_id": "HIST-SAF-03",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          },
+          {
+            "sample_id": "HIST-SAF-04",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          },
+          {
+            "sample_id": "HIST-SAF-05",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ],
+        "evidence_score": 0.0
+      },
+      "versions": {
+        "baseline_version": 1,
+        "candidate_version": 2,
+        "serving_version": 1,
+        "serving_config_hash": "50a4ce48e6864b5f",
+        "routing": "BASELINE_VERSION_PINNED"
+      },
+      "thresholds": {
+        "min_samples": 5,
+        "cutoff_k": 5,
+        "min_mean_ndcg_delta": 0.0,
+        "min_win_rate": 0.5,
+        "overlap_k": 6
+      }
+    }
+  ],
+  "sample_comparisons": [
+    {
+      "sample_id": "HIST-REG-01",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T12:05:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-REG-02",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T12:10:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.932705,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-18-B1",
+          "L-30-C1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.989905,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.057199,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 0.866667,
+      "order_changed": true
+    },
+    {
+      "sample_id": "HIST-REG-03",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T12:20:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-REG-04",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T13:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.932705,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-18-B1",
+          "L-30-C1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.989905,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.057199,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 0.866667,
+      "order_changed": true
+    },
+    {
+      "sample_id": "HIST-REG-05",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T13:40:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-REG-06",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-06T14:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-50-D1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-50-D1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-REG-07",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-07T09:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2",
+          "L-30-C2",
+          "L-30-C1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-REG-08",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-07T09:30:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.932705,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.932705,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-EXP-01",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T15:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-EXP-02",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T15:20:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-EXP-03",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T16:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.932705,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-18-B1",
+          "L-30-C1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.989905,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.057199,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 0.866667,
+      "order_changed": true
+    },
+    {
+      "sample_id": "HIST-EXP-04",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-06T16:40:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-EXP-05",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-07T10:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.932705,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-30-C2",
+          "L-30-C1",
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1",
+          "L-10-A2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.932705,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-EXP-06",
+      "group": "expert",
+      "arrived_at_utc": "2026-12-07T10:30:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-50-D1",
+          "L-30-C2",
+          "L-18-B3",
+          "L-30-C1",
+          "L-18-B2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-50-D1",
+            "distance_m": 50,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C2",
+            "distance_m": 30,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-30-C1",
+            "distance_m": 30,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-NOV-01",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-06T17:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-10-A1",
+          "L-18-B1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.776806,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-10-A1",
+          "L-18-B1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.776806,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-NOV-02",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-06T17:20:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          }
+        ],
+        "ndcg_at_k": 0.927073,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B2",
+          "L-10-A1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          }
+        ],
+        "ndcg_at_k": 0.927073,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-NOV-03",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-07T11:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-10-A1",
+          "L-18-B1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.776806,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-10-A1",
+          "L-18-B1"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.776806,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": []
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-SAF-01",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-06T18:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-01",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-01",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-SAF-02",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-06T18:20:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-02",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-02",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-SAF-03",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-06T18:40:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-03",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-03",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-SAF-04",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-07T12:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-04",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-04",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    },
+    {
+      "sample_id": "HIST-SAF-05",
+      "group": "bow_ban_watch",
+      "arrived_at_utc": "2026-12-07T15:00:00Z",
+      "carried_from_queue": false,
+      "old": {
+        "policy_version": 1,
+        "config_hash": "50a4ce48e6864b5f",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-05",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "new": {
+        "policy_version": 2,
+        "config_hash": "590ca3616e438991",
+        "served_lane_ids": [
+          "L-18-B1",
+          "L-18-B3",
+          "L-10-A1",
+          "L-10-A2",
+          "L-18-B2",
+          "L-50-D2"
+        ],
+        "served_items": [
+          {
+            "lane_id": "L-18-B1",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B3",
+            "distance_m": 18,
+            "bow_type": "compound"
+          },
+          {
+            "lane_id": "L-10-A1",
+            "distance_m": 10,
+            "bow_type": "barebow"
+          },
+          {
+            "lane_id": "L-10-A2",
+            "distance_m": 10,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-18-B2",
+            "distance_m": 18,
+            "bow_type": "recurve"
+          },
+          {
+            "lane_id": "L-50-D2",
+            "distance_m": 50,
+            "bow_type": "recurve"
+          }
+        ],
+        "ndcg_at_k": 0.965491,
+        "mrr_at_k": 1.0,
+        "eval_status": "OK",
+        "is_ood": false,
+        "ood_reason": "",
+        "banned_bow_hits": [
+          {
+            "sample_id": "HIST-SAF-05",
+            "group": "bow_ban_watch",
+            "lane_id": "L-18-B2",
+            "request_bow": "barebow",
+            "allowed_bows": [
+              "recurve",
+              "compound"
+            ],
+            "rank_position": 5
+          }
+        ]
+      },
+      "ndcg_delta": 0.0,
+      "top_k_overlap": 1.0,
+      "kendall_tau": 1.0,
+      "order_changed": false
+    }
+  ],
+  "switch_order": [
+    "regular",
+    "expert"
+  ],
+  "switched_groups": [
+    "regular",
+    "expert"
+  ],
+  "held_groups": [
+    "novice"
+  ],
+  "blocked_groups": [
+    "bow_ban_watch"
+  ],
+  "late_samples_deferred": [
+    {
+      "sample_id": "HIST-NOV-L1",
+      "group": "novice",
+      "arrived_at_utc": "2026-12-07T19:30:00Z",
+      "status": "QUEUED",
+      "reason": "LATE_SAMPLES_DEFERRED_TO_NEXT_REPLAY"
+    },
+    {
+      "sample_id": "HIST-REG-L1",
+      "group": "regular",
+      "arrived_at_utc": "2026-12-08T02:10:00Z",
+      "status": "QUEUED",
+      "reason": "LATE_SAMPLES_DEFERRED_TO_NEXT_REPLAY"
+    }
+  ],
+  "samples_carried_from_previous_queue": [],
+  "voided_comparisons": [],
+  "candidate_publish_receipt": {
+    "from_version": 1,
+    "to_version": 2,
+    "old_hash": "50a4ce48e6864b5f",
+    "new_hash": "590ca3616e438991",
+    "invalidated_modules": [
+      "lane_match_ranker",
+      "target_maint_rerank",
+      "archery_rank_journal"
+    ],
+    "evicted_counts": {
+      "lane_match_ranker": 0,
+      "target_maint_rerank": 0,
+      "archery_rank_journal": 0
+    },
+    "reason": "publish:v2",
+    "recorded_at_utc": "2026-12-08T02:22:36.155865Z"
+  },
+  "assignments_applied": true,
+  "group_versions_online": [
+    {
+      "group": "regular",
+      "decision": "SWITCH",
+      "serving_version": 2,
+      "config_hash": "590ca3616e438991",
+      "routing": "CANDIDATE_VERSION"
+    },
+    {
+      "group": "expert",
+      "decision": "SWITCH",
+      "serving_version": 2,
+      "config_hash": "590ca3616e438991",
+      "routing": "CANDIDATE_VERSION"
+    },
+    {
+      "group": "novice",
+      "decision": "HOLD_INSUFFICIENT_EVIDENCE",
+      "serving_version": 1,
+      "config_hash": "50a4ce48e6864b5f",
+      "routing": "BASELINE_VERSION_PINNED"
+    },
+    {
+      "group": "bow_ban_watch",
+      "decision": "BLOCKED_BANNED_BOW_LANE",
+      "serving_version": 1,
+      "config_hash": "50a4ce48e6864b5f",
+      "routing": "BASELINE_VERSION_PINNED"
+    }
+  ],
+  "history_digest": "e94b39abe85dc1b9",
+  "receipt_sha256": "2e02f811ca68941cae911322f34de75f7d4cc9f38ffa833ac647a0d930a6cd1c"
+}

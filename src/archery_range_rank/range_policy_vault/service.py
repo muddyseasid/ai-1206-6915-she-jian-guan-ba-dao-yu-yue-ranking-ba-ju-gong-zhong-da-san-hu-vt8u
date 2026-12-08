@@ -224,6 +224,24 @@ class RangePolicyVaultService:
             raise LookupError("No active policy edition found in vault")
         return self._row_to_edition(row)
 
+    def get_edition(self, version: int) -> PolicyEdition:
+        """Return a stored PolicyEdition by monotonic version number."""
+        with self.db.read_session() as conn:
+            row = conn.execute(
+                "SELECT * FROM policy_editions WHERE version = ?;", (int(version),)
+            ).fetchone()
+        if row is None:
+            raise LookupError(f"Policy edition version {version} does not exist")
+        return self._row_to_edition(row)
+
+    def build_ranker_config(self, edition: PolicyEdition) -> RankerConfig:
+        """Build the ranker runtime config for an arbitrary stored edition."""
+        return self._build_ranker_config(edition)
+
+    def build_rerank_config(self, edition: PolicyEdition) -> MaintRerankConfig:
+        """Build the maintenance rerank runtime config for an arbitrary stored edition."""
+        return self._build_rerank_config(edition)
+
     def list_editions(self) -> list[PolicyEdition]:
         """Return all stored policy editions sorted by descending version."""
         with self.db.read_session() as conn:

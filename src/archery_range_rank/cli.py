@@ -12,6 +12,14 @@ from typing import Sequence
 from archery_range_rank.http_server import run_http_server
 from archery_range_rank.range_policy_vault import StalePolicyVersionError
 from archery_range_rank.ranker_flow import ArcheryRankingPipeline
+from archery_range_rank.replay_rollout import (
+    ReplayRolloutService,
+    RolloutDecisionConfig,
+)
+
+
+def _repo_root() -> Path:
+    return Path(__file__).resolve().parents[2]
 
 
 def _build_pipeline(args: argparse.Namespace) -> ArcheryRankingPipeline:
@@ -80,6 +88,58 @@ def build_parser() -> argparse.ArgumentParser:
 
     eval_p = sub.add_parser("eval", help="Run offline ranking evaluation probe on dataset JSON")
     eval_p.add_argument("--file", required=True, help="Evaluation dataset JSON path")
+
+    root = _repo_root()
+    replay_p = sub.add_parser(
+        "replay",
+        help="Replay historical bookings through old/new policy editions and decide per-group rollout",
+    )
+    replay_p.add_argument(
+        "--history-file",
+        default=os.environ.get(
+            "ARCHERY_REPLAY_HISTORY", str(root / "sample_data" / "replay_history.json")
+        ),
+        help="Historical replay feed JSON path (samples, arrival times, cutoff, relevance)",
+    )
+    replay_p.add_argument(
+        "--candidate-policy-file",
+        default=os.environ.get(
+            "ARCHERY_REPLAY_CANDIDATE", str(root / "configs" / "replay_candidate_policy.json")
+        ),
+        help="Candidate policy JSON published through the existing policy publish interface",
+    )
+    replay_p.add_argument(
+        "--receipt-path",
+        default=os.environ.get(
+            "ARCHERY_REPLAY_RECEIPT", str(root / "receipts" / "replay_rollout_receipt.json")
+        ),
+        help="Atomic JSON receipt output path",
+    )
+    replay_p.add_argument("--cutoff-utc", default=None, help="Override evaluation cutoff (ISO-8601 UTC)")
+    replay_p.add_argument("--replay-id", default=None)
+    replay_p.add_argument("--author", default="cli-replay")
+    replay_p.add_argument("--note", default="CLI replay rollout")
+    replay_p.add_argument("--min-samples", type=int, default=RolloutDecisionConfig.min_samples)
+    replay_p.add_argument("--min-win-rate", type=float, default=RolloutDecisionConfig.min_win_rate)
+    replay_p.add_argument(
+        "--min-mean-ndcg-delta",
+        type=float,
+        default=RolloutDecisionConfig.min_mean_ndcg_delta,
+    )
+    replay_p.add_argument("--cutoff-k", type=int, default=RolloutDecisionConfig.cutoff_k)
+    replay_p.add_argument("--max-attempts", type=int, default=3)
+    replay_p.add_argument(
+        "--no-apply-assignments",
+        action="store_true",
+        help="Emit the receipt without persisting per-group routing assignments",
+    )
+
+    rollout_p = sub.add_parser("rollout", help="Inspect persisted per-group rollout routing")
+    rollout_sub = rollout_p.add_subparsers(dest="rollout_action", required=True)
+    rollout_status_p = rollout_sub.add_parser("status", help="Show each group's actual serving version")
+    rollout_status_p.add_argument("--limit", type=int, default=20)
+    rollout_receipt_p = rollout_sub.add_parser("receipt", help="Print the latest replay receipt JSON")
+    rollout_receipt_p.add_argument("--output", default=None, help="Optional path to write the receipt to")
 
     serve_p = sub.add_parser("serve", help="Start standard-library HTTP API server")
     serve_p.add_argument("--host", default=os.environ.get("ARCHERY_HOST", "0.0.0.0"))
@@ -171,6 +231,86 @@ def main(argv: Sequence[str] | None = None) -> int:
         report = pipeline.run_eval(eval_payload)
         print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
         return 0
+
+    if args.command == "replay":
+        config = RolloutDecisionConfig(
+            min_samples=args.min_samples,
+            min_win_rate=args.min_win_rate,
+            min_mean_ndcg_delta=args.min_mean_ndcg_delta,
+            cutoff_k=args.cutoff_k,
+        )
+        service = ReplayRolloutService(pipeline, decision_config=config)
+        try:
+            receipt = service.run(
+                history=args.history_file,
+                candidate_policy=args.candidate_policy_file,
+                cutoff_utc=args.cutoff_utc,
+                receipt_path=args.receipt_path,
+                replay_id=args.replay_id,
+                author=args.author,
+                note=args.note,
+                apply_assignments=not args.no_apply_assignments,
+                max_attempts=args.max_attempts,
+            )
+        except Exception as exc:
+            print(
+                json.dumps(
+                    {"error": str(exc), "code": getattr(exc, "code", "REPLAY_FAILED")},
+                    ensure_ascii=False,
+                ),
+                file=sys.stderr,
+            )
+            return 3
+        payload = receipt.to_dict()
+        payload["receipt_path"] = str(Path(args.receipt_path).resolve())
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "rollout":
+        store = pipeline.get_rollout_store()
+        if args.rollout_action == "status":
+            assignments = store.list_assignments()
+            editions = {e.version: e for e in pipeline.policy_vault.list_editions()}
+            active = pipeline.policy_vault.get_active_edition()
+            rows = []
+            for item in assignments:
+                edition = editions.get(int(item["policy_version"]))
+                rows.append(
+                    {
+                        "group": item["group_key"],
+                        "decision": item["decision"],
+                        "routing": item["routing"],
+                        "serving_version": int(item["policy_version"]),
+                        "serving_config_hash": item["config_hash"],
+                        "policy_name": edition.policy_name if edition else None,
+                        "is_globally_active": int(item["policy_version"]) == active.version,
+                        "run_id": item["run_id"],
+                        "updated_at_utc": item["updated_at_utc"],
+                    }
+                )
+            print(
+                json.dumps(
+                    {
+                        "active_version": active.version,
+                        "active_config_hash": active.config_hash,
+                        "groups": rows,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+            return 0
+        if args.rollout_action == "receipt":
+            receipt = store.latest_receipt()
+            if receipt is None:
+                print(json.dumps({"error": "No replay receipt found in this database"}, ensure_ascii=False), file=sys.stderr)
+                return 2
+            if args.output:
+                Path(args.output).write_text(
+                    json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                )
+            print(json.dumps(receipt, ensure_ascii=False, indent=2))
+            return 0
 
     if args.command == "serve":
         run_http_server(args.host, args.port, pipeline, export_path=args.export_path)
